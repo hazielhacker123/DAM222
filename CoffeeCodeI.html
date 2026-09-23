@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Caja de Cafetería</title>
-
     <link rel="stylesheet" href="CoffeCodel.css">
 </head>
 <body>
@@ -19,40 +17,20 @@
             <form id="formularioPedido" class="formulario">
                 <div class="campo">
                     <label for="producto">Producto</label>
-                    <input
-                        type="text"
-                        id="producto"
-                        placeholder="Ejemplo: Café americano"
-                        required
-                    >
+                    <input type="text" id="producto" placeholder="Ejemplo: Café americano" required>
                 </div>
 
                 <div class="campo">
                     <label for="precio">Precio</label>
-                    <input
-                        type="number"
-                        id="precio"
-                        placeholder=""
-                        min="0.01"
-                        step="0.01"
-                        required
-                    >
+                    <input type="number" id="precio" min="0.01" step="0.01" required>
                 </div>
 
                 <div class="campo">
                     <label for="cantidad">Cantidad</label>
-                    <input
-                        type="number"
-                        id="cantidad"
-                        placeholder="Ejemplo: 2"
-                        min="1"
-                        required
-                    >
+                    <input type="number" id="cantidad" min="1" required>
                 </div>
 
-                <button type="submit" class="btn-agregar">
-                    Agregar pedido
-                </button>
+                <button type="submit" class="btn-agregar">Agregar pedido</button>
             </form>
         </section>
 
@@ -70,24 +48,21 @@
                             <th>Acción</th>
                         </tr>
                     </thead>
-
                     <tbody id="tablaPedidos">
                         <tr>
-                            <td colspan="5" class="mensaje-vacio">
-                                No hay pedidos registrados
-                            </td>
+                            <td colspan="5" class="mensaje-vacio">No hay pedidos registrados</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="total">
-                Total: $<span id="totalAcumulado">0.00</span>
+            <div class="total" style="text-align: right; margin-top: 20px;">
+                <p style="margin: 5px 0; font-size: 16px;">Subtotal: $<span id="subtotal">0.00</span></p>
+                <p style="margin: 5px 0; font-size: 16px;">IVA (16%): $<span id="iva">0.00</span></p>
+                <h3 style="margin: 10px 0 0 0; font-size: 24px; color: #4e342e;">Total: $<span id="totalAcumulado">0.00</span></h3>
             </div>
 
-            <button id="btnLimpiar" class="btn-limpiar">
-                Limpiar todos los pedidos
-            </button>
+            <button id="btnLimpiar" class="btn-limpiar">Limpiar todos los pedidos</button>
         </section>
     </main>
 

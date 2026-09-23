@@ -11,7 +11,7 @@ body {
 }
 
 .contenedor {
-    max-width: 1000px;
+    max-width: 900px;
     margin: auto;
     padding: 30px;
     background-color: white;
@@ -20,13 +20,13 @@ body {
 }
 
 h1 {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     text-align: center;
     color: #6d4c41;
 }
 
 h2 {
-    margin-top: 25px;
+    margin-top: 20px;
     padding-bottom: 8px;
     color: #795548;
     border-bottom: 2px solid #d7ccc8;
@@ -52,7 +52,7 @@ label {
 
 input {
     width: 100%;
-    padding: 12px;
+    padding: 10px;
     font-size: 15px;
     border: 1px solid #bcaaa4;
     border-radius: 8px;
@@ -61,11 +61,10 @@ input {
 
 input:focus {
     border-color: #795548;
-    box-shadow: 0 0 4px rgba(121, 85, 72, 0.5);
 }
 
 button {
-    padding: 12px 16px;
+    padding: 10px 15px;
     font-size: 15px;
     font-weight: bold;
     color: white;
@@ -92,9 +91,8 @@ table {
     border-collapse: collapse;
 }
 
-th,
-td {
-    padding: 12px;
+th, td {
+    padding: 10px;
     text-align: center;
     border-bottom: 1px solid #ddd;
 }
@@ -104,13 +102,9 @@ th {
     background-color: #8d6e63;
 }
 
-tr:hover {
-    background-color: #fafafa;
-}
-
 .btn-eliminar {
-    padding: 8px 10px;
-    font-size: 13px;
+    padding: 6px 10px;
+    font-size: 12px;
     background-color: #c62828;
 }
 
@@ -119,17 +113,9 @@ tr:hover {
 }
 
 .mensaje-vacio {
-    padding: 25px;
+    padding: 20px;
     color: #777;
     text-align: center;
-}
-
-.total {
-    margin-top: 25px;
-    text-align: right;
-    font-size: 25px;
-    font-weight: bold;
-    color: #4e342e;
 }
 
 .btn-limpiar {
@@ -139,28 +125,4 @@ tr:hover {
 
 .btn-limpiar:hover {
     background-color: #8e0000;
-}
-
-@media (max-width: 750px) {
-    body {
-        padding: 15px;
-    }
-
-    .contenedor {
-        padding: 20px;
-    }
-
-    .formulario {
-        grid-template-columns: 1fr;
-    }
-
-    .btn-agregar {
-        width: 100%;
-    }
-
-    th,
-    td {
-        padding: 8px 5px;
-        font-size: 13px;
-    }
 }

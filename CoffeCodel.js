@@ -1,106 +1,89 @@
 let listaPedidos = [];
-let totalAcumulado = 0;
 
-const formularioPedido = document.getElementById("formularioPedido");
-const tablaPedidos = document.getElementById("tablaPedidos");
-const totalAcumuladoHTML = document.getElementById("totalAcumulado");
+const formulario = document.getElementById("formularioPedido");
+const tabla = document.getElementById("tablaPedidos");
+const txtSubtotal = document.getElementById("subtotal");
+const txtIva = document.getElementById("iva");
+const txtTotal = document.getElementById("totalAcumulado");
 const btnLimpiar = document.getElementById("btnLimpiar");
 
-formularioPedido.addEventListener("submit", function(evento) {
+formulario.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
-    const producto = document.getElementById("producto").value.trim();
-    const precio = Number(document.getElementById("precio").value);
-    const cantidad = Number(document.getElementById("cantidad").value);
+    let producto = document.getElementById("producto").value.trim();
+    let precio = Number(document.getElementById("precio").value);
+    let cantidad = Number(document.getElementById("cantidad").value);
 
     if (producto === "" || precio <= 0 || cantidad <= 0) {
-        alert("Completa los campos con datos válidos.");
+        alert("Completa los campos correctamente.");
         return;
     }
 
-    agregarPedido(producto, precio, cantidad);
+    let subtotal = precio * cantidad;
 
-    formularioPedido.reset();
+
+    listaPedidos.push({ producto, precio, cantidad, subtotal });
+
+    actualizarTabla();
+    formulario.reset();
     document.getElementById("producto").focus();
 });
 
-function agregarPedido(producto, precio, cantidad) {
-    const subtotal = precio * cantidad;
-
-    const pedido = {
-        producto: producto,
-        precio: precio,
-        cantidad: cantidad,
-        subtotal: subtotal
-    };
-
-    listaPedidos.push(pedido);
-    totalAcumulado += subtotal;
-
-    mostrarPedidos();
-}
-
-function mostrarPedidos() {
-    tablaPedidos.innerHTML = "";
+function actualizarTabla() {
+    tabla.innerHTML = "";
+    let acumuladorSubtotal = 0;
 
     if (listaPedidos.length === 0) {
-        tablaPedidos.innerHTML = `
+        tabla.innerHTML = `
             <tr>
-                <td colspan="5" class="mensaje-vacio">
-                    No hay pedidos registrados
-                </td>
+                <td colspan="5" class="mensaje-vacio">No hay pedidos registrados</td>
             </tr>
         `;
-
-        totalAcumuladoHTML.textContent = "0.00";
+        txtSubtotal.textContent = "0.00";
+        txtIva.textContent = "0.00";
+        txtTotal.textContent = "0.00";
         return;
     }
 
-    listaPedidos.forEach(function(pedido, indice) {
-        const fila = document.createElement("tr");
+    
+    for (let i = 0; i < listaPedidos.length; i++) {
+        let p = listaPedidos[i];
+        acumuladorSubtotal += p.subtotal;
 
-        fila.innerHTML = `
-            <td>${pedido.producto}</td>
-            <td>$${pedido.precio.toFixed(2)}</td>
-            <td>${pedido.cantidad}</td>
-            <td>$${pedido.subtotal.toFixed(2)}</td>
-            <td>
-                <button
-                    class="btn-eliminar"
-                    onclick="eliminarPedido(${indice})"
-                >
-                    Eliminar
-                </button>
-            </td>
+        tabla.innerHTML += `
+            <tr>
+                <td>${p.producto}</td>
+                <td>$${p.precio.toFixed(2)}</td>
+                <td>${p.cantidad}</td>
+                <td>$${p.subtotal.toFixed(2)}</td>
+                <td>
+                    <button class="btn-eliminar" onclick="eliminarPedido(${i})">Eliminar</button>
+                </td>
+            </tr>
         `;
+    }
 
-        tablaPedidos.appendChild(fila);
-    });
+    let iva = acumuladorSubtotal * 0.16;
+    let totalGeneral = acumuladorSubtotal + iva;
 
-    totalAcumuladoHTML.textContent = totalAcumulado.toFixed(2);
+    txtSubtotal.textContent = acumuladorSubtotal.toFixed(2);
+    txtIva.textContent = iva.toFixed(2);
+    txtTotal.textContent = totalGeneral.toFixed(2);
 }
 
 function eliminarPedido(indice) {
-    totalAcumulado -= listaPedidos[indice].subtotal;
     listaPedidos.splice(indice, 1);
-
-    mostrarPedidos();
+    actualizarTabla();
 }
 
 btnLimpiar.addEventListener("click", function() {
     if (listaPedidos.length === 0) {
-        alert("No hay pedidos para eliminar.");
+        alert("No hay pedidos para limpiar.");
         return;
     }
 
-    const confirmar = confirm(
-        "¿Seguro que deseas eliminar todos los pedidos?"
-    );
-
-    if (confirmar) {
+    if (confirm("¿Deseas eliminar todos los pedidos?")) {
         listaPedidos = [];
-        totalAcumulado = 0;
-
-        mostrarPedidos();
+        actualizarTabla();
     }
 });
