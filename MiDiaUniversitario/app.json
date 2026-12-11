@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Mi Día Universitario",
+    "slug": "mi-dia-universitario",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light"
+  }
+}
